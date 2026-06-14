@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf6;
+  --foreground: #151515;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-display);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.template-shine {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(255, 255, 255, 0.34) 45%,
+    transparent 58%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: shine-slide 4.8s ease-in-out infinite;
+}
+
+.preview-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-cta::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.28) 48%, transparent 62%);
+  transform: translateX(-120%);
+  animation: shine-slide 2.9s ease-in-out infinite;
+}
+
+.preview-section {
+  animation: fade-up 0.75s ease both;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s ease both;
+}
+
+.animate-sway {
+  animation: sway 5.8s ease-in-out infinite;
+}
+
+.animate-bob-bounce {
+  animation: bob-bounce 3.6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3.8s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3.5s ease-in-out infinite;
+}
+
+.animate-petal-drift {
+  animation: petal-drift 6.2s ease-in-out infinite;
+}
+
+.music-float {
+  animation: music-breathe 2.8s ease-in-out infinite;
+}
+
+.ornament-delay {
+  animation-delay: 0.75s;
+}
+
+.ornament-peaks {
+  border-top: 12px solid;
+  clip-path: polygon(0 100%, 18% 12%, 34% 100%, 50% 0, 66% 100%, 82% 12%, 100% 100%);
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.ornament-arch {
+  border-width: 10px;
+  border-style: solid;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  animation: sway 7s ease-in-out infinite;
+}
+
+.ornament-band {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.55) 0 8px, transparent 8px 15px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.32) 0 8px, transparent 8px 15px);
+  animation: band-slide 8s linear infinite;
+}
+
+.ornament-zigzag {
+  background: linear-gradient(135deg, transparent 0 35%, rgba(255, 255, 255, 0.55) 35% 45%, transparent 45% 100%);
+  background-size: 36px 36px;
+  animation: band-slide 7s linear infinite;
+}
+
+.ornament-diamonds {
+  background:
+    radial-gradient(circle at 18px 18px, rgba(255, 255, 255, 0.65) 0 5px, transparent 6px),
+    linear-gradient(45deg, transparent 45%, rgba(255, 255, 255, 0.45) 46% 54%, transparent 55%);
+  background-size: 36px 36px;
+  animation: band-slide 9s linear infinite;
+}
+
+.ornament-petal {
+  width: 22px;
+  height: 34px;
+  border-radius: 999px 999px 999px 0;
+  transform: rotate(35deg);
+  animation: petal-drift 6s ease-in-out infinite;
+}
+
+.ornament-star {
+  width: 13px;
+  height: 13px;
+  clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%);
+  animation: glow-pulse 3.8s ease-in-out infinite;
+}
+
+.invitation-pattern-band {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.62) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.34) 0 8px, transparent 8px 16px);
+}
+
+@keyframes shine-slide {
+  0%,
+  42% {
+    transform: translateX(-120%);
+  }
+  68%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.03);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-10px);
+  }
+}
+
+@keyframes bob-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-16px) scale(1.04);
+  }
+  70% {
+    transform: translateY(-5px) scale(0.98);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.65));
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes petal-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(18deg);
+  }
+  50% {
+    transform: translateY(18px) translateX(8px) rotate(46deg);
+  }
+}
+
+@keyframes music-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes band-slide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 72px 0;
+  }
+}
